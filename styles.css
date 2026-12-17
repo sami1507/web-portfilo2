@@ -1050,6 +1050,13 @@ button {
     display: none;
 }
 
+.form-status.draft {
+    display: block;
+    overflow-wrap: anywhere;
+    text-align: start;
+    font-weight: 400;
+}
+
 .form-status.success {
     display: block;
     background-color: rgba(16, 185, 129, 0.1);

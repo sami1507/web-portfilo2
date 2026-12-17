@@ -31,7 +31,7 @@
                     <i class="fas fa-moon"></i>
                 </button></li>
             </ul>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-controls="nav-menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -387,7 +387,7 @@
                 <div class="project-card" data-aos="fade-up" data-aos-delay="100">
                     <div class="project-image">
                         <div class="project-overlay">
-                            <a href="https://github.com/sami1507" target="_blank" class="project-link">
+                            <a href="https://github.com/sami1507/pathy" target="_blank" rel="noopener" aria-label="View PATHY code" class="project-link">
                                 <i class="fab fa-github"></i>
                             </a>
                         </div>
@@ -407,7 +407,7 @@
                             <span class="tech-tag">OpenStreetMap</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/sami1507" target="_blank" class="btn-link">
+                            <a href="https://github.com/sami1507/pathy" target="_blank" rel="noopener" aria-label="View PATHY code" class="btn-link">
                                 <i class="fab fa-github"></i> View Code
                             </a>
                         </div>
@@ -418,7 +418,7 @@
                 <div class="project-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="project-image">
                         <div class="project-overlay">
-                            <a href="https://github.com/sami1507" target="_blank" class="project-link">
+                            <a href="https://github.com/sami1507/Mini-E-commrece" target="_blank" rel="noopener" aria-label="View ShopHub code" class="project-link">
                                 <i class="fab fa-github"></i>
                             </a>
                         </div>
@@ -436,7 +436,7 @@
                             <span class="tech-tag">REST API</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/sami1507" target="_blank" class="btn-link">
+                            <a href="https://github.com/sami1507/Mini-E-commrece" target="_blank" rel="noopener" aria-label="View ShopHub code" class="btn-link">
                                 <i class="fab fa-github"></i> View Code
                             </a>
                         </div>
@@ -447,25 +447,20 @@
                 <div class="project-card" data-aos="fade-up" data-aos-delay="300">
                     <div class="project-image">
                         <div class="project-overlay">
-                            <a href="https://github.com/sami1507" target="_blank" class="project-link">
+                            <a href="https://github.com/sami1507/Task-Manager" target="_blank" rel="noopener" aria-label="View TaskMaster Pro code" class="project-link">
                                 <i class="fab fa-github"></i>
                             </a>
                         </div>
                     </div>
                     <div class="project-content">
-                        <h3 class="project-title">Task Manager App</h3>
-                        <p class="project-description">
-                            Cross-platform task management application with CRUD operations, cloud synchronization, 
-                            and user authentication. Built with Flutter for iOS and Android.
-                        </p>
+                        <h3 class="project-title">TaskMaster Pro</h3>
+                        <p class="project-description">A desktop task manager with a Pomodoro timer, progress tracking and productivity statistics.</p>
                         <div class="project-tech">
-                            <span class="tech-tag">Flutter</span>
-                            <span class="tech-tag">Dart</span>
-                            <span class="tech-tag">Firebase</span>
-                            <span class="tech-tag">Cloud Sync</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">PyQt6</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://github.com/sami1507" target="_blank" class="btn-link">
+                            <a href="https://github.com/sami1507/Task-Manager" target="_blank" rel="noopener" aria-label="View TaskMaster Pro code" class="btn-link">
                                 <i class="fab fa-github"></i> View Code
                             </a>
                         </div>
@@ -588,21 +583,21 @@
                 </div>
                 <form class="contact-form" id="contact-form" data-aos="fade-left">
                     <div class="form-group">
-                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        <input type="text" id="name" name="name" aria-label="name" placeholder="Your Name" required>
                     </div>
                     <div class="form-group">
-                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                        <input type="email" id="email" name="email" aria-label="email" placeholder="Your Email" required>
                     </div>
                     <div class="form-group">
-                        <input type="text" id="subject" name="subject" placeholder="Subject" required>
+                        <input type="text" id="subject" name="subject" aria-label="subject" placeholder="Subject" required>
                     </div>
                     <div class="form-group">
-                        <textarea id="message" name="message" rows="6" placeholder="Your Message" required></textarea>
+                        <textarea id="message" name="message" aria-label="message" rows="6" placeholder="Your Message" required></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-paper-plane"></i> Send Message
+                        <i class="fas fa-paper-plane"></i> Open email draft
                     </button>
-                    <div class="form-status" id="form-status"></div>
+                    <div class="form-status" id="form-status" role="status"></div>
                 </form>
             </div>
         </div>

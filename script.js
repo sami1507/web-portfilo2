@@ -34,7 +34,7 @@ const navLinks = document.querySelectorAll('.nav-link');
 
 hamburger.addEventListener('click', () => {
     hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
+    hamburger.setAttribute('aria-expanded', String(navMenu.classList.toggle('active')));
 });
 
 // Close mobile menu when clicking on a link
@@ -42,6 +42,7 @@ navLinks.forEach(link => {
     link.addEventListener('click', () => {
         hamburger.classList.remove('active');
         navMenu.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
     });
 });
 
@@ -177,82 +178,18 @@ document.querySelectorAll('[data-aos]').forEach(element => {
 const contactForm = document.getElementById('contact-form');
 const formStatus = document.getElementById('form-status');
 
-contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const formData = {
-        name: document.getElementById('name').value,
-        email: document.getElementById('email').value,
-        subject: document.getElementById('subject').value,
-        message: document.getElementById('message').value
-    };
-
-    // Show loading state
-    const submitButton = contactForm.querySelector('button[type="submit"]');
-    const originalButtonText = submitButton.innerHTML;
-    submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-    submitButton.disabled = true;
-
-    try {
-        // Simulate form submission (replace with actual API call)
-        await simulateFormSubmission(formData);
-
-        // Show success message
-        formStatus.textContent = 'Message sent successfully! I\'ll get back to you soon.';
-        formStatus.className = 'form-status success';
-        contactForm.reset();
-
-        // Hide success message after 5 seconds
-        setTimeout(() => {
-            formStatus.style.display = 'none';
-        }, 5000);
-
-    } catch (error) {
-        // Show error message
-        formStatus.textContent = 'Oops! Something went wrong. Please try again or email me directly.';
-        formStatus.className = 'form-status error';
-    } finally {
-        // Reset button state
-        submitButton.innerHTML = originalButtonText;
-        submitButton.disabled = false;
-    }
+contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const fields = new FormData(contactForm);
+    const subject = fields.get('subject').replace(/[\r\n]+/g, ' ').trim();
+    const body = [fields.get('message'), '', fields.get('name'), fields.get('email')].join('\r\n');
+    const draft = document.createElement('a');
+    draft.href = 'mailto:samiaburaed42@gmail.com?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(body);
+    formStatus.textContent = 'Send the draft in your email app. If it did not open, copy your message and email samiaburaed42@gmail.com.';
+    formStatus.className = 'form-status draft';
+    draft.click();
 });
-
-// Simulate form submission (replace with actual backend/email service)
-function simulateFormSubmission(data) {
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            console.log('Form data:', data);
-            // Randomly succeed or fail for demo purposes
-            Math.random() > 0.1 ? resolve() : reject();
-        }, 1500);
-    });
-}
-
-// ===== Email Integration Helper (Optional) =====
-// To integrate with EmailJS or similar service, uncomment and configure:
-/*
-async function sendEmail(formData) {
-    // Example using EmailJS
-    emailjs.init("YOUR_PUBLIC_KEY");
-    
-    try {
-        const response = await emailjs.send(
-            "YOUR_SERVICE_ID",
-            "YOUR_TEMPLATE_ID",
-            {
-                from_name: formData.name,
-                from_email: formData.email,
-                subject: formData.subject,
-                message: formData.message
-            }
-        );
-        return response;
-    } catch (error) {
-        throw error;
-    }
-}
-*/
 
 // ===== Typing Effect for Hero Section (Optional Enhancement) =====
 const heroSubtitle = document.querySelector('.hero-subtitle');
@@ -373,25 +310,19 @@ window.addEventListener('scroll', debouncedHighlight);
 document.addEventListener('keydown', (e) => {
     // Close mobile menu on Escape key
     if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.focus();
         hamburger.classList.remove('active');
         navMenu.classList.remove('active');
     }
 });
 
-// Focus trap for mobile menu
-const focusableElements = navMenu.querySelectorAll('a, button');
-const firstFocusable = focusableElements[0];
-const lastFocusable = focusableElements[focusableElements.length - 1];
-
-navMenu.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab') {
-        if (e.shiftKey && document.activeElement === firstFocusable) {
-            e.preventDefault();
-            lastFocusable.focus();
-        } else if (!e.shiftKey && document.activeElement === lastFocusable) {
-            e.preventDefault();
-            firstFocusable.focus();
-        }
+// This navigation is not a modal. Let Tab reach the rest of the page.
+navMenu.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !navMenu.contains(event.relatedTarget) && event.relatedTarget !== hamburger) {
+        navMenu.classList.remove('active');
+        hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
     }
 });
 
