@@ -92,28 +92,9 @@ Edit CSS variables in `styles.css`:
 ### Add/Remove Sections
 Simply add or remove section blocks in `index.html` and update the navigation menu accordingly.
 
-## 📧 Contact Form Integration
+## Contact form
 
-The contact form currently simulates submission. To make it functional, you can integrate with:
-
-### Option 1: EmailJS (Recommended - Free)
-1. Sign up at [EmailJS](https://www.emailjs.com/)
-2. Create an email service and template
-3. Uncomment and configure the EmailJS code in `script.js`
-4. Add EmailJS SDK to `index.html`:
-```html
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-```
-
-### Option 2: Formspree
-1. Sign up at [Formspree](https://formspree.io/)
-2. Update the form action in `index.html`:
-```html
-<form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-```
-
-### Option 3: Backend API
-Create your own backend API to handle form submissions.
+Open index.html locally. With a test name, address, subject and message, select Open email draft. Confirm the draft has an encoded subject and body, then cancel it. The form keeps the text for copying if no email handler is configured. Nothing is sent from the website. Check all three repository links and Tab past the navigation on mobile and desktop. No server keys or migration required. Restore the previous static files together to roll back.
 
 ## 🌐 Deployment
 
